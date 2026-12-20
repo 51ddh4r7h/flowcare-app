@@ -10,11 +10,41 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CheckinRouteImport } from './routes/checkin'
+import { Route as LabRouteImport } from './routes/lab'
+import { Route as WeeksRouteImport } from './routes/weeks'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiMoodRouteImport } from './routes/api/mood'
+import { Route as OnboardingStepRouteImport } from './routes/onboarding.$step'
+import { Route as SupportIndexRouteImport } from './routes/support.index'
+import { Route as SupportBuddyRouteImport } from './routes/support.buddy'
+import { Route as SupportConsentRouteImport } from './routes/support.consent'
+import { Route as SupportPrepCardRouteImport } from './routes/support.prep-card'
+import { Route as WeeksIndexRouteImport } from './routes/weeks.index'
+import { Route as WeeksWeekRouteImport } from './routes/weeks.$week'
+import { Route as YouIndexRouteImport } from './routes/you.index'
+import { Route as YouHistoryRouteImport } from './routes/you.history'
+import { Route as YouLedgerRouteImport } from './routes/you.ledger'
+import { Route as ApiMoodLiveRouteImport } from './routes/api/mood.live'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckinRoute = CheckinRouteImport.update({
+  id: '/checkin',
+  path: '/checkin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeeksRoute = WeeksRouteImport.update({
+  id: '/weeks',
+  path: '/weeks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiHealthRoute = ApiHealthRouteImport.update({
@@ -22,31 +52,198 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMoodRoute = ApiMoodRouteImport.update({
+  id: '/api/mood',
+  path: '/api/mood',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnboardingStepRoute = OnboardingStepRouteImport.update({
+  id: '/onboarding/$step',
+  path: '/onboarding/$step',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportIndexRoute = SupportIndexRouteImport.update({
+  id: '/support/',
+  path: '/support/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportBuddyRoute = SupportBuddyRouteImport.update({
+  id: '/support/buddy',
+  path: '/support/buddy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportConsentRoute = SupportConsentRouteImport.update({
+  id: '/support/consent',
+  path: '/support/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportPrepCardRoute = SupportPrepCardRouteImport.update({
+  id: '/support/prep-card',
+  path: '/support/prep-card',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeeksIndexRoute = WeeksIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => WeeksRoute,
+} as any)
+const WeeksWeekRoute = WeeksWeekRouteImport.update({
+  id: '/$week',
+  path: '/$week',
+  getParentRoute: () => WeeksRoute,
+} as any)
+const YouIndexRoute = YouIndexRouteImport.update({
+  id: '/you/',
+  path: '/you/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YouHistoryRoute = YouHistoryRouteImport.update({
+  id: '/you/history',
+  path: '/you/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YouLedgerRoute = YouLedgerRouteImport.update({
+  id: '/you/ledger',
+  path: '/you/ledger',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiMoodLiveRoute = ApiMoodLiveRouteImport.update({
+  id: '/live',
+  path: '/live',
+  getParentRoute: () => ApiMoodRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/checkin': typeof CheckinRoute
+  '/lab': typeof LabRoute
+  '/weeks': typeof WeeksRouteWithChildren
   '/api/health': typeof ApiHealthRoute
+  '/api/mood': typeof ApiMoodRouteWithChildren
+  '/onboarding/$step': typeof OnboardingStepRoute
+  '/support/buddy': typeof SupportBuddyRoute
+  '/support/consent': typeof SupportConsentRoute
+  '/support/prep-card': typeof SupportPrepCardRoute
+  '/weeks/$week': typeof WeeksWeekRoute
+  '/you/history': typeof YouHistoryRoute
+  '/you/ledger': typeof YouLedgerRoute
+  '/support/': typeof SupportIndexRoute
+  '/weeks/': typeof WeeksIndexRoute
+  '/you/': typeof YouIndexRoute
+  '/api/mood/live': typeof ApiMoodLiveRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/checkin': typeof CheckinRoute
+  '/lab': typeof LabRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/mood': typeof ApiMoodRouteWithChildren
+  '/onboarding/$step': typeof OnboardingStepRoute
+  '/support/buddy': typeof SupportBuddyRoute
+  '/support/consent': typeof SupportConsentRoute
+  '/support/prep-card': typeof SupportPrepCardRoute
+  '/weeks/$week': typeof WeeksWeekRoute
+  '/you/history': typeof YouHistoryRoute
+  '/you/ledger': typeof YouLedgerRoute
+  '/support': typeof SupportIndexRoute
+  '/weeks': typeof WeeksIndexRoute
+  '/you': typeof YouIndexRoute
+  '/api/mood/live': typeof ApiMoodLiveRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/checkin': typeof CheckinRoute
+  '/lab': typeof LabRoute
+  '/weeks': typeof WeeksRouteWithChildren
   '/api/health': typeof ApiHealthRoute
+  '/api/mood': typeof ApiMoodRouteWithChildren
+  '/onboarding/$step': typeof OnboardingStepRoute
+  '/support/buddy': typeof SupportBuddyRoute
+  '/support/consent': typeof SupportConsentRoute
+  '/support/prep-card': typeof SupportPrepCardRoute
+  '/weeks/$week': typeof WeeksWeekRoute
+  '/you/history': typeof YouHistoryRoute
+  '/you/ledger': typeof YouLedgerRoute
+  '/support/': typeof SupportIndexRoute
+  '/weeks/': typeof WeeksIndexRoute
+  '/you/': typeof YouIndexRoute
+  '/api/mood/live': typeof ApiMoodLiveRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/health'
+  fullPaths:
+    | '/'
+    | '/checkin'
+    | '/lab'
+    | '/weeks'
+    | '/api/health'
+    | '/api/mood'
+    | '/onboarding/$step'
+    | '/support/buddy'
+    | '/support/consent'
+    | '/support/prep-card'
+    | '/weeks/$week'
+    | '/you/history'
+    | '/you/ledger'
+    | '/support/'
+    | '/weeks/'
+    | '/you/'
+    | '/api/mood/live'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/health'
-  id: '__root__' | '/' | '/api/health'
+  to:
+    | '/'
+    | '/checkin'
+    | '/lab'
+    | '/api/health'
+    | '/api/mood'
+    | '/onboarding/$step'
+    | '/support/buddy'
+    | '/support/consent'
+    | '/support/prep-card'
+    | '/weeks/$week'
+    | '/you/history'
+    | '/you/ledger'
+    | '/support'
+    | '/weeks'
+    | '/you'
+    | '/api/mood/live'
+  id:
+    | '__root__'
+    | '/'
+    | '/checkin'
+    | '/lab'
+    | '/weeks'
+    | '/api/health'
+    | '/api/mood'
+    | '/onboarding/$step'
+    | '/support/buddy'
+    | '/support/consent'
+    | '/support/prep-card'
+    | '/weeks/$week'
+    | '/you/history'
+    | '/you/ledger'
+    | '/support/'
+    | '/weeks/'
+    | '/you/'
+    | '/api/mood/live'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CheckinRoute: typeof CheckinRoute
+  LabRoute: typeof LabRoute
+  WeeksRoute: typeof WeeksRouteWithChildren
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiMoodRoute: typeof ApiMoodRouteWithChildren
+  OnboardingStepRoute: typeof OnboardingStepRoute
+  SupportBuddyRoute: typeof SupportBuddyRoute
+  SupportConsentRoute: typeof SupportConsentRoute
+  SupportPrepCardRoute: typeof SupportPrepCardRoute
+  YouHistoryRoute: typeof YouHistoryRoute
+  YouLedgerRoute: typeof YouLedgerRoute
+  SupportIndexRoute: typeof SupportIndexRoute
+  YouIndexRoute: typeof YouIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +255,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/checkin': {
+      id: '/checkin'
+      path: '/checkin'
+      fullPath: '/checkin'
+      preLoaderRoute: typeof CheckinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weeks': {
+      id: '/weeks'
+      path: '/weeks'
+      fullPath: '/weeks'
+      preLoaderRoute: typeof WeeksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/health': {
       id: '/api/health'
       path: '/api/health'
@@ -65,12 +283,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mood': {
+      id: '/api/mood'
+      path: '/api/mood'
+      fullPath: '/api/mood'
+      preLoaderRoute: typeof ApiMoodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/onboarding/$step': {
+      id: '/onboarding/$step'
+      path: '/onboarding/$step'
+      fullPath: '/onboarding/$step'
+      preLoaderRoute: typeof OnboardingStepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/': {
+      id: '/support/'
+      path: '/support'
+      fullPath: '/support/'
+      preLoaderRoute: typeof SupportIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/buddy': {
+      id: '/support/buddy'
+      path: '/support/buddy'
+      fullPath: '/support/buddy'
+      preLoaderRoute: typeof SupportBuddyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/consent': {
+      id: '/support/consent'
+      path: '/support/consent'
+      fullPath: '/support/consent'
+      preLoaderRoute: typeof SupportConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support/prep-card': {
+      id: '/support/prep-card'
+      path: '/support/prep-card'
+      fullPath: '/support/prep-card'
+      preLoaderRoute: typeof SupportPrepCardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weeks/': {
+      id: '/weeks/'
+      path: '/'
+      fullPath: '/weeks/'
+      preLoaderRoute: typeof WeeksIndexRouteImport
+      parentRoute: typeof WeeksRoute
+    }
+    '/weeks/$week': {
+      id: '/weeks/$week'
+      path: '/$week'
+      fullPath: '/weeks/$week'
+      preLoaderRoute: typeof WeeksWeekRouteImport
+      parentRoute: typeof WeeksRoute
+    }
+    '/you/': {
+      id: '/you/'
+      path: '/you'
+      fullPath: '/you/'
+      preLoaderRoute: typeof YouIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/you/history': {
+      id: '/you/history'
+      path: '/you/history'
+      fullPath: '/you/history'
+      preLoaderRoute: typeof YouHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/you/ledger': {
+      id: '/you/ledger'
+      path: '/you/ledger'
+      fullPath: '/you/ledger'
+      preLoaderRoute: typeof YouLedgerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/mood/live': {
+      id: '/api/mood/live'
+      path: '/live'
+      fullPath: '/api/mood/live'
+      preLoaderRoute: typeof ApiMoodLiveRouteImport
+      parentRoute: typeof ApiMoodRoute
+    }
   }
 }
 
+interface WeeksRouteChildren {
+  WeeksWeekRoute: typeof WeeksWeekRoute
+  WeeksIndexRoute: typeof WeeksIndexRoute
+}
+
+const WeeksRouteChildren: WeeksRouteChildren = {
+  WeeksWeekRoute: WeeksWeekRoute,
+  WeeksIndexRoute: WeeksIndexRoute,
+}
+
+const WeeksRouteWithChildren = WeeksRoute._addFileChildren(WeeksRouteChildren)
+
+interface ApiMoodRouteChildren {
+  ApiMoodLiveRoute: typeof ApiMoodLiveRoute
+}
+
+const ApiMoodRouteChildren: ApiMoodRouteChildren = {
+  ApiMoodLiveRoute: ApiMoodLiveRoute,
+}
+
+const ApiMoodRouteWithChildren =
+  ApiMoodRoute._addFileChildren(ApiMoodRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CheckinRoute: CheckinRoute,
+  LabRoute: LabRoute,
+  WeeksRoute: WeeksRouteWithChildren,
   ApiHealthRoute: ApiHealthRoute,
+  ApiMoodRoute: ApiMoodRouteWithChildren,
+  OnboardingStepRoute: OnboardingStepRoute,
+  SupportBuddyRoute: SupportBuddyRoute,
+  SupportConsentRoute: SupportConsentRoute,
+  SupportPrepCardRoute: SupportPrepCardRoute,
+  YouHistoryRoute: YouHistoryRoute,
+  YouLedgerRoute: YouLedgerRoute,
+  SupportIndexRoute: SupportIndexRoute,
+  YouIndexRoute: YouIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

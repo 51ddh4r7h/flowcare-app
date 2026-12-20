@@ -1,0 +1,1903 @@
+{
+  "generatedBy": "scripts/synthesize.ts",
+  "seed": 20261010,
+  "dryad": {
+    "file": "survey_syn_5.csv",
+    "doi": "10.5061/dryad.zgmsbcct8",
+    "mirror": "https://github.com/mghasemizade/lemurs_dp",
+    "rows": 3852,
+    "columns": 90,
+    "weeks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "hasParticipantId": false,
+    "note": "Differentially private synthetic weekly survey (AIM, ε = 5). One row is one weekly response; the file has no participant identifier, so rows cannot be linked across weeks."
+  },
+  "populationPrior": {
+    "sleepMean": 0.4906,
+    "sleepSd": 0.2006,
+    "loadMean": 0.3488,
+    "loadSd": 0.3786,
+    "nSleep": 3515,
+    "nLoad": 3428
+  },
+  "participants": [
+    {
+      "externalId": "p01",
+      "source": "synthetic",
+      "archetype": "steady",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7055,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.6,
+          "load": 0,
+          "examWeek": false,
+          "sleepHours": 10.3,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.3,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.7127,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.6,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 10.5,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.7127,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.5418,
+          "load": 0.4,
+          "examWeek": true,
+          "sleepHours": 9.2,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.2,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 0,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.6836,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.6909,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.6618,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.7345,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p02",
+      "source": "synthetic",
+      "archetype": "steady",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7927,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7273,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.7491,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.3,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.7636,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.5,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.7636,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.7564,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.6,
+          "load": 0.6,
+          "examWeek": true,
+          "sleepHours": 10,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 0,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.8,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 10.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.2,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.72,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.7273,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p03",
+      "source": "synthetic",
+      "archetype": "steady",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.6545,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.6,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 10.6,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.6,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.6545,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.7055,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.5564,
+          "load": 0.4,
+          "examWeek": true,
+          "sleepHours": 9.4,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 0,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.5927,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.9,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.6545,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.7273,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.6,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 10.1,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.6618,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p04",
+      "source": "synthetic",
+      "archetype": "steady",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.6909,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.5,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7418,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.2,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.6982,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.6,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.6982,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.6,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.7491,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.3,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.6982,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.6,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.7127,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.8,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.6618,
+          "load": 0.6,
+          "examWeek": true,
+          "sleepHours": 8.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 0,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.7564,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.7345,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p05",
+      "source": "synthetic",
+      "archetype": "exam_spike",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7345,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.6691,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.7055,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.6836,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.6,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 10.5,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.5,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.4473,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 7.9,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 7.9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.4182,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 8.6,
+          "sleepQuality": 3,
+          "sleepAmount": 1,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 1,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.6,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 10.5,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.7564,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.7055,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p06",
+      "source": "synthetic",
+      "archetype": "exam_spike",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.8,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 10.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7855,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.6764,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.3,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.7564,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.5127,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 8.8,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.8,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.4618,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 8.1,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.6909,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.7855,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.7273,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.6982,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.6,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p07",
+      "source": "synthetic",
+      "archetype": "exam_spike",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.6,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 10.2,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.2,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.6764,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.3,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.6545,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.6618,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.6618,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.4,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 10.4,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.4,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.4,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 10.6,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.6,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 10.5,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.5,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.6,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 10.1,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.6909,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.5,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.5,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p08",
+      "source": "synthetic",
+      "archetype": "slow_decline",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7418,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7564,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.72,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 8.9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.9,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.7055,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.5491,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 9.3,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.3,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.5273,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 9,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.4545,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.4,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 10.2,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.44,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 7.8,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 7.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.4,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 10.4,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p09",
+      "source": "synthetic",
+      "archetype": "slow_decline",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7055,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.7,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.7,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7345,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9.1,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.1,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.6691,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 8.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.2,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.64,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 7.8,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 7.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.52,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.9,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.9,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.4982,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 8.6,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.6,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.4036,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.4,
+          "sleepQuality": 3,
+          "sleepAmount": 1,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 1,
+            "F1_Sleep_sleephours": 8.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.4,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 10.2,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.3964,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.3,
+          "sleepQuality": 3,
+          "sleepAmount": 1,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 1,
+            "F1_Sleep_sleephours": 8.3,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.3745,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8,
+          "sleepQuality": 3,
+          "sleepAmount": 1,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 1,
+            "F1_Sleep_sleephours": 8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 10
+          }
+        }
+      ]
+    },
+    {
+      "externalId": "p10",
+      "source": "synthetic",
+      "archetype": "slow_decline",
+      "weeks": [
+        {
+          "weekIndex": 1,
+          "sleep": 0.7491,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.3,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 1
+          }
+        },
+        {
+          "weekIndex": 2,
+          "sleep": 0.7418,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.2,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.2,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 2
+          }
+        },
+        {
+          "weekIndex": 3,
+          "sleep": 0.7491,
+          "load": 0.2,
+          "examWeek": false,
+          "sleepHours": 9.3,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.3,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 0,
+            "week": 3
+          }
+        },
+        {
+          "weekIndex": 4,
+          "sleep": 0.7273,
+          "load": 0.4,
+          "examWeek": false,
+          "sleepHours": 9,
+          "sleepQuality": 2,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 2,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 4
+          }
+        },
+        {
+          "weekIndex": 5,
+          "sleep": 0.5564,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 9.4,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 5
+          }
+        },
+        {
+          "weekIndex": 6,
+          "sleep": 0.5564,
+          "load": 0.8,
+          "examWeek": true,
+          "sleepHours": 9.4,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 9.4,
+            "F1_Stress_stressevent": 0,
+            "F1_Stress_stressacademic": 1,
+            "F1_Stress_stresspaper": 1,
+            "week": 6
+          }
+        },
+        {
+          "weekIndex": 7,
+          "sleep": 0.5127,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.8,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.8,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 7
+          }
+        },
+        {
+          "weekIndex": 8,
+          "sleep": 0.4909,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.5,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 8
+          }
+        },
+        {
+          "weekIndex": 9,
+          "sleep": 0.4618,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 8.1,
+          "sleepQuality": 3,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 3,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 8.1,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 9
+          }
+        },
+        {
+          "weekIndex": 10,
+          "sleep": 0.4,
+          "load": 0.6,
+          "examWeek": false,
+          "sleepHours": 10.5,
+          "sleepQuality": 4,
+          "sleepAmount": 2,
+          "raw": {
+            "F1_Sleep_sleepquality": 4,
+            "F1_Sleep_sleepamount": 2,
+            "F1_Sleep_sleephours": 10.5,
+            "F1_Stress_stressevent": 1,
+            "F1_Stress_stressacademic": 0,
+            "F1_Stress_stresspaper": 1,
+            "week": 10
+          }
+        }
+      ]
+    }
+  ]
+}

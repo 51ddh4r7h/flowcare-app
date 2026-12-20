@@ -13,3 +13,4 @@ coverage
 /screenshots
 /test-results
 /playwright-report
+session-*.md

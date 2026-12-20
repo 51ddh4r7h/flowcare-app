@@ -19,7 +19,7 @@ export function getRouter() {
     defaultPreload: 'intent',
     defaultPreloadStaleTime: 0,
     scrollRestoration: true,
-    defaultViewTransition: false,
+    defaultViewTransition: true,
   })
 
   setupRouterSsrQueryIntegration({ router, queryClient })

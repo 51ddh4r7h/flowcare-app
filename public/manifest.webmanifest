@@ -1,0 +1,16 @@
+{
+  "name": "FlowCare",
+  "short_name": "FlowCare",
+  "description": "A quiet weekly companion that notices when sleep and load drift from your usual, and makes it easier to reach a real person.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E9E8E3",
+  "theme_color": "#E9E8E3",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
