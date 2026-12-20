@@ -5,14 +5,26 @@
  *   DATABASE_URL=postgres://... npm run db:migrate
  *   DATABASE_URL=postgres://... npm run db:seed
  */
+import { existsSync } from 'node:fs'
+import { loadEnvFile } from 'node:process'
 import { inArray } from 'drizzle-orm'
 import { getDb, hasDatabase } from '../src/server/db'
 import { participants, participantWeeks } from '../src/lib/db/schema'
 import { PARTICIPANTS, SEED } from '../src/lib/seed-data'
 
+// Real environment variables win; otherwise read the same local files the app and drizzle-kit use.
+for (const file of ['.env.local', '.env']) {
+  if (!existsSync(file)) continue
+  try {
+    loadEnvFile(file)
+  } catch {
+    // Ignore a malformed local file.
+  }
+}
+
 async function main() {
   if (!hasDatabase()) {
-    console.error('DATABASE_URL is not set. Add it to .env or the environment, then run this again.')
+    console.error('DATABASE_URL is not set. Add it to .env.local or .env, then run this again.')
     process.exit(1)
   }
   const db = getDb()
