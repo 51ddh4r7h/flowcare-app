@@ -275,7 +275,8 @@ svg {
   outline: none;
 }
 
-.lab-dock {
+.lab-dock,
+.intro-dock {
   display: none;
 }
 
@@ -286,21 +287,96 @@ svg {
     align-items: start;
   }
 
+  /* The phone column owns the modal layer so sheets sit above the dock. */
   .phone {
     margin-inline: 0;
     border-right: 1px solid var(--rule-strong);
+    z-index: 1;
   }
 
-  .lab-dock {
+  .lab-dock,
+  .intro-dock {
     display: block;
     position: sticky;
     top: 0;
+    z-index: 0;
     height: 100dvh;
     overflow-y: auto;
     padding: 28px 40px 64px max(32px, calc((100vw - 430px - 760px) / 2));
     background: var(--paper);
     border-left: 1px solid var(--rule);
   }
+
+  .intro-dock {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+/* Onboarding on desktop: the right column explains FlowCare instead of sitting empty. */
+.intro-inner {
+  max-width: 560px;
+}
+
+.intro-title {
+  margin-top: 10px;
+  font-size: var(--fs-52);
+  line-height: 1.04;
+  max-width: 12ch;
+}
+
+.intro-lead {
+  margin-top: 16px;
+  font-size: var(--fs-22);
+  line-height: 1.4;
+  color: var(--ink-soft);
+  max-width: 30ch;
+}
+
+.intro-mark {
+  width: 132px;
+  height: 132px;
+  margin: 32px 0 8px;
+}
+
+.intro-points {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 20px;
+}
+
+.intro-points li {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 8px;
+  font-size: var(--fs-15);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: 46ch;
+}
+
+.intro-points strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-weight: 650;
+}
+
+.intro-num {
+  font-family: var(--display);
+  font-size: var(--fs-13);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--neel);
+  padding-top: 2px;
+}
+
+.intro-dock .lab-honest {
+  margin-top: 28px;
+  max-width: 560px;
 }
 
 /* ------------------------------- Top bar --------------------------------- */
@@ -1261,6 +1337,13 @@ a.btn {
   justify-content: center;
   background: color-mix(in srgb, var(--ink) 42%, transparent);
   animation: fade-in 180ms ease-out both;
+}
+
+@media (min-width: 1024px) {
+  /* Sheets belong to the app column on the left, matching the phone-width layout. */
+  .sheet-backdrop {
+    justify-content: flex-start;
+  }
 }
 
 .sheet {

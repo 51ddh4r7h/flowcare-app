@@ -176,6 +176,48 @@ function Shell() {
             <LabPanel variant="dock" />
           </aside>
         ) : null}
+
+        {isWide && isOnboarding ? (
+          <aside className="intro-dock no-print" aria-label="About FlowCare">
+            <div className="intro-inner">
+              <p className="kicker">FlowCare · Demo</p>
+              <h2 className="intro-title">A quiet weekly companion.</h2>
+              <p className="intro-lead">
+                FlowCare notices when sleep and load drift from your usual, and makes it easier to reach a real person.
+              </p>
+              <svg className="intro-mark" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                <g style={{ mixBlendMode: 'var(--blend)' as never }}>
+                  <circle cx="86" cy="92" r="58" fill="var(--neel)" />
+                  <circle cx="118" cy="112" r="58" fill="var(--genda)" />
+                </g>
+              </svg>
+              <ul className="intro-points">
+                <li>
+                  <span className="intro-num">01</span>
+                  <span>
+                    <strong>One check-in a week.</strong> Six short questions, about 40 seconds.
+                  </span>
+                </li>
+                <li>
+                  <span className="intro-num">02</span>
+                  <span>
+                    <strong>Measured against your own usual.</strong> Not an average, not a score.
+                  </span>
+                </li>
+                <li>
+                  <span className="intro-num">03</span>
+                  <span>
+                    <strong>Support when it feels heavy.</strong> A draft for a friend, a prep card, or Tele-MANAS 14416.
+                  </span>
+                </li>
+              </ul>
+              <p className="lab-honest" role="note">
+                <span aria-hidden="true">◆</span>
+                <span>Synthetic data. Thresholds are demo values, not clinical limits.</span>
+              </p>
+            </div>
+          </aside>
+        ) : null}
       </div>
 
       {urgentOpen ? <UrgentSheet onClose={() => setUrgentOpen(false)} /> : null}
