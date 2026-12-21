@@ -7,6 +7,9 @@ counsellor — without turning support into a chat app.
 This is a proof of concept. **All student data is synthetic, and every threshold shown is a demo value, not a
 clinical limit.** FlowCare does not diagnose anything.
 
+**Live demo:** <https://flowcare-app-phi.vercel.app> — deployed on Vercel, with profiles and check-ins stored
+in Neon Postgres.
+
 ## Stack
 
 | Layer | Choice |
@@ -181,7 +184,8 @@ z is turned into a drift in [0, 1) with `1 − exp(−meanZ / 1.5)`.
 | Cohort minimum group size | 5 |
 
 These are demo values, adjustable in the Lab and not clinical limits. `npx vitest run` covers the detector
-(10 tests: baseline building, prior blending, exam pause, sustained run, thresholds, edge cases).
+(baseline building, prior blending, exam pause, sustained run, thresholds, edge cases) and the pinned
+Asia/Kolkata date helpers.
 
 ## Data and provenance
 
@@ -210,14 +214,15 @@ These are demo values, adjustable in the Lab and not clinical limits. `npx vites
 - 24px gutter, 8px baseline, type scale 13/15/17/22/32/52, 48px minimum tap targets, 2px control radii,
   square full-bleed sheets, circle Orb. Press states shift the second ink 1–2px (no scale/ripple).
 - `prefers-reduced-motion` and `prefers-reduced-data` respected (grain, orb spin, animations). Night mode
-  follows the system or the choice in You. `lang="en-IN"`, INR-style dates and numbers.
+  follows the system or the choice in You. `lang="en-IN"`, INR-style dates and numbers. Dates, times, day
+  keys and week starts are pinned to Asia/Kolkata so server (UTC on Vercel) and browser render identically.
 - PWA: web manifest, icons (any + maskable), and a tiny service worker that caches only static assets
   (fonts, icons, hashed build files) — never HTML, API responses or server functions.
 
 ## Tests and checks
 
 ```bash
-npm test            # vitest: drift detector tests
+npm test            # vitest: drift detector + date helper tests (13 tests)
 npm run typecheck   # tsc --noEmit
 npm run build       # vite build + typecheck
 ```
