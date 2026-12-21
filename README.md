@@ -39,7 +39,7 @@ Then follow the **demo walkthrough** below.
 
 ## Environment
 
-One variable only:
+Required server variable:
 
 ```bash
 # .env.local  (git-ignored; see .env.example)
@@ -49,6 +49,15 @@ DATABASE_URL=postgresql://user:password@host/database?sslmode=require
 `npm run dev`, `drizzle.config.ts` and `scripts/seed.ts` all load `.env.local` / `.env` automatically via
 Node's built-in `loadEnvFile`. Real environment variables always take precedence (hosting providers
 inject them directly).
+
+Optional build-time client variable:
+
+```bash
+# A video URL / file for the Orb ambient layer (for example a rendered TouchDesigner loop).
+# VITE_* values are embedded in the client bundle, so rebuild/redeploy after changing it.
+# Leave unset to keep the Orb working with no video and no network.
+VITE_AMBIENT_SRC=
+```
 
 ## Database
 
@@ -107,6 +116,12 @@ All tables use snake_case columns with an `id` and `created_at`. Schema changes:
 8. **Lab** (`/lab`, or the dock on screens ≥1024px): replay any synthetic participant week by week (play,
    step, speed, jump to week), move the demo detector cut-offs, watch `/api/mood/live` change, and run the
    simulated bandit comparison. All Lab numbers are synthetic and labelled as such.
+9. **TouchDesigner** (Windows machine): TouchDesigner polls `/api/mood/live` with a Web Client DAT,
+   converts the flat JSON through JSON DAT → Select DAT → DAT to CHOP → CHOPs → Circle/Composite TOPs,
+   and mirrors the replay cursor in its own orb. See [`touchdesigner/README.md`](touchdesigner/README.md)
+   and run OpenCode's `/touchdesigner-orb` command (the agent follows
+   [`touchdesigner/OPENCODE-AGENT.md`](touchdesigner/OPENCODE-AGENT.md) using `touchdesigner` MCP and
+   Windows-MCP computer use).
 
 To try the **own data** path instead, pick **Start with my own weeks** on onboarding step 1: you fill in a
 baseline survey, can import past history, and your own check-ins build the baseline from there.
@@ -154,6 +169,41 @@ curl -i "http://localhost:3000/api/mood?participant=zz&week=1"   # 400 with a hi
 `state` is `0` steady, `1` drifting, `2` sustained. `exam_week` is `1` when the week has an exam. Invalid or
 missing `participant` / `week` returns 400. The live endpoint always uses the demo detector values and the
 replay cursor, so it never depends on a browser session.
+
+## TouchDesigner integration (Windows machine)
+
+A deployed web app cannot call TouchDesigner on another machine, but TouchDesigner can call the deployed
+web app. The integration is: TouchDesigner polls the public `GET /api/mood/live` endpoint over HTTPS,
+follows the shared Lab replay cursor, and reacts visually. The app never calls TouchDesigner.
+
+- **Network:** `touchdesigner/flowcare_orb.py` builds `flowcare` (auto-detecting `/project1/flowcare`
+  or `/flowcare`) using native operators: Web Client DAT → JSON DAT → Select DAT → DAT to CHOP →
+  Select/Lag/Math CHOPs → Circle + Composite TOPs (neel `#3140B8` and genda `#FFB000` discs multiplied
+  where they overlap) → Text TOP HUD → Null TOP `out`; parallel Select CHOPs → Merge CHOP
+  `merge_dashboard` → Null CHOP `null_dashboard` for the dashboard readout. An Execute DAT pulses the
+  fetch every 0.4 s. No Python HTTP polling is used.
+- **Agentic build via OpenCode + computer use:** `opencode.json` registers two local MCP servers:
+  `touchdesigner` (`touchdesigner-mcp-server`) for direct TouchDesigner node/Python/TOP control, and
+  `windows` (Windows-MCP, `uvx windows-mcp serve`) for Windows computer use — screenshots, clicks,
+  drag-and-drop, keyboard, app launch, dialogs and save fallback. `touchdesigner/OPENCODE-AGENT.md` is
+  the full instructable runbook for the agent, and `.opencode/commands/touchdesigner-orb.md` binds it
+  to `/touchdesigner-orb`. On the Windows machine install Node 22.18+/24+/26+ and uv + Python 3.14+,
+  run `touchdesigner/setup-windows.ps1`, then run `opencode` in the repo and invoke
+  `/touchdesigner-orb` (or say “read `touchdesigner/OPENCODE-AGENT.md` and follow it”). The agent can
+  launch TouchDesigner with `mcp_webserver_base.tox` opened as a document or drag the `.tox` in with
+  Windows-MCP, builds and repairs the network through MCP, inspects `get_top_image`/screenshots,
+  proves the live values react to a different participant/week, and saves
+  `touchdesigner/FlowCare_Orb.toe`.
+- **Manual fallback:** run `exec(open(r"C:\path\to\touchdesigner\flowcare_orb.py", encoding="utf-8").read())`
+  in TouchDesigner's Textport.
+- **Lab helper:** the Lab's live JSON panel has a **Copy endpoint** button for the deployed
+  `/api/mood/live` URL.
+- **Optional ambient layer:** `<Orb ambientSrc="..." />` accepts an optional video layer behind the SVG
+  discs (skipped for reduced motion/data). Point `VITE_AMBIENT_SRC` at a rendered TouchDesigner loop or
+  hosted video and rebuild; it is unset by default.
+
+Full setup, endpoint override for local development, demo flow and troubleshooting:
+[`touchdesigner/README.md`](touchdesigner/README.md).
 
 ## Drift detector
 
@@ -213,7 +263,9 @@ Asia/Kolkata date helpers.
   line-height) are self-hosted in `public/fonts/`; two files preloaded.
 - 24px gutter, 8px baseline, type scale 13/15/17/22/32/52, 48px minimum tap targets, 2px control radii,
   square full-bleed sheets, circle Orb. Press states shift the second ink 1–2px (no scale/ripple).
-- `prefers-reduced-motion` and `prefers-reduced-data` respected (grain, orb spin, animations). Night mode
+- `prefers-reduced-motion` and `prefers-reduced-data` respected (grain, orb spin, ambient video,
+  animations). The Orb works with no video and no network; an optional `ambientSrc` video layer sits
+  behind the SVG discs. Night mode
   follows the system or the choice in You. `lang="en-IN"`, INR-style dates and numbers. Dates, times, day
   keys and week starts are pinned to Asia/Kolkata so server (UTC on Vercel) and browser render identically.
 - PWA: web manifest, icons (any + maskable), and a tiny service worker that caches only static assets
@@ -242,7 +294,8 @@ at [vercel.com/new](https://vercel.com/new), then:
 1. Framework preset: **Vite** (or Other). Build command `npm run build`, output handled automatically
    (Nitro writes `.vercel/output`; leave Output Directory at its default).
 2. Settings → Environment Variables → add **`DATABASE_URL`** with your Neon connection string for
-   Production (and Preview if you want). It is the only variable the app reads.
+   Production (and Preview if you want). Optionally add **`VITE_AMBIENT_SRC`** if you have a hosted
+   TouchDesigner ambient video; leave it unset otherwise. `DATABASE_URL` is the only required variable.
 3. Deploy. The database is already migrated and seeded; if you start a fresh database, run
    `npm run db:migrate && npm run db:seed` once from your machine with that `DATABASE_URL` in `.env.local`.
 
@@ -253,6 +306,10 @@ is shared per profile id in Postgres.
 ## Project structure
 
 ```
+.opencode/commands/   touchdesigner-orb.md (OpenCode /touchdesigner-orb command)
+opencode.json          OpenCode project config: touchdesigner + windows (computer use) MCP servers
+touchdesigner/         OPENCODE-AGENT.md (agent runbook), flowcare_orb.py (TD builder), README.md,
+                       setup-windows.ps1, FlowCare_Orb.toe
 data/                  Dryad reference files + synthetic-participants.json
 docs/dataset-notes.md  Dataset inspection and fallback rationale
 drizzle/               SQL migration 0000_init.sql + drizzle meta

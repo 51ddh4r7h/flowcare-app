@@ -11,6 +11,8 @@ dist
 .DS_Store
 coverage
 *.tsbuildinfo
+__pycache__/
+*.pyc
 /screenshots
 /test-results
 /playwright-report

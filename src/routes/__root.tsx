@@ -116,6 +116,8 @@ function Shell() {
     [boot.state, boot.participants, boot.replay, config],
   )
   const tension = view.current ? view.current.drift : 0
+  // Optional ambient loop rendered by TouchDesigner (build-time env, unset by default).
+  const ambientSrc = (import.meta.env as Record<string, string | undefined>).VITE_AMBIENT_SRC || undefined
 
   // PWA polish: a tiny static-asset service worker (fonts, icons, hashed assets only).
   useEffect(() => {
@@ -155,12 +157,12 @@ function Shell() {
 
           {isToday ? (
             <div className="no-print">
-              <Orb size="hero" tension={tension} />
+              <Orb size="hero" tension={tension} ambientSrc={ambientSrc} />
             </div>
           ) : null}
           {isOnboarding ? (
             <div className="no-print">
-              <Orb size="settle" tension={0} />
+              <Orb size="settle" tension={0} ambientSrc={ambientSrc} />
             </div>
           ) : null}
 

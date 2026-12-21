@@ -184,6 +184,7 @@ export function LabPanel({ variant = 'dock' }: { variant?: 'dock' | 'route' }) {
   const [tab, setTab] = useState<'replay' | 'bandit'>('replay')
   const [liveJson, setLiveJson] = useState('')
   const [liveError, setLiveError] = useState(false)
+  const [copied, setCopied] = useState(false)
   const stepBusy = useRef(false)
 
   const state = data?.state ?? null
@@ -582,6 +583,25 @@ export function LabPanel({ variant = 'dock' }: { variant?: 'dock' | 'route' }) {
               The API always uses the demo values and the replay cursor. <code>stress</code> is the load signal (0–1);
               <code> state</code> is 0 steady, 1 drifting, 2 sustained.
             </p>
+            <div className="lab-td-row">
+              <p className="small">{S.lab.tdHint}</p>
+              <button
+                type="button"
+                className="btn btn-quiet btn-sm"
+                onClick={() => {
+                  if (typeof navigator === 'undefined' || !navigator.clipboard) return
+                  void navigator.clipboard
+                    .writeText(`${window.location.origin}/api/mood/live`)
+                    .then(() => setCopied(true))
+                    .catch(() => setCopied(false))
+                }}
+              >
+                {copied ? S.lab.tdCopied : S.lab.tdCopy}
+              </button>
+              <span className="sr-only" role="status">
+                {copied ? S.lab.tdCopied : ''}
+              </span>
+            </div>
           </div>
         </div>
       ) : (

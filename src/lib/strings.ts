@@ -397,6 +397,9 @@ export const S = {
     no: 'No',
     explanation: 'How this state was reached',
     liveJson: 'Live /api/mood/live',
+    tdHint: 'TouchDesigner on another machine polls /api/mood/live over HTTPS and follows this replay cursor.',
+    tdCopy: 'Copy endpoint',
+    tdCopied: 'Endpoint copied',
     dataset: 'Reference dataset',
     datasetLine: (rows: string, weeks: number) =>
       `Dryad survey_syn_5.csv (synthetic, ε = 5): ${rows} weekly responses, study weeks 1–${weeks}. No participant column, so replays use the synthetic fallback.`,
