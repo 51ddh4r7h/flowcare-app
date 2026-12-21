@@ -1,8 +1,26 @@
 /**
  * Indian English (en-IN) dates and numbers. Weeks are labelled "Week 7" with a short date range
  * beneath, for example "12 Oct–18 Oct" or "7–13 Sep".
+ *
+ * Calendar days and clock times are pinned to Asia/Kolkata so the server (often UTC) and the
+ * browser always render the same text — an unpinned formatter hydrates differently after midnight.
  */
 const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+export const APP_TIME_ZONE = 'Asia/Kolkata'
+
+const isoDayFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: APP_TIME_ZONE,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+
+function appCalendarDay(date: Date): { y: number; m: number; d: number } {
+  const parts = isoDayFmt.formatToParts(date)
+  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0)
+  return { y: get('year'), m: get('month'), d: get('day') }
+}
 
 function parseDateOnly(iso: string): Date {
   const [y, m, d] = iso.slice(0, 10).split('-').map(Number)
@@ -10,10 +28,8 @@ function parseDateOnly(iso: string): Date {
 }
 
 export function toDateOnly(date: Date): string {
-  const y = date.getFullYear()
-  const m = String(date.getMonth() + 1).padStart(2, '0')
-  const d = String(date.getDate()).padStart(2, '0')
-  return `${y}-${m}-${d}`
+  const { y, m, d } = appCalendarDay(date)
+  return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`
 }
 
 export function addDays(iso: string, days: number): string {
@@ -22,13 +38,14 @@ export function addDays(iso: string, days: number): string {
   return dt.toISOString().slice(0, 10)
 }
 
-/** Monday of the week that contains this timestamp, in local time, as YYYY-MM-DD. */
+/** Monday of the week that contains this timestamp, on the app calendar (Asia/Kolkata), as YYYY-MM-DD. */
 export function mondayOfWeek(timestamp: string | Date): string {
-  const d = typeof timestamp === 'string' ? new Date(timestamp) : new Date(timestamp.getTime())
-  const day = d.getDay() // 0 Sun .. 6 Sat
-  const diff = day === 0 ? -6 : 1 - day
-  const monday = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diff)
-  return toDateOnly(monday)
+  const d = typeof timestamp === 'string' ? new Date(timestamp) : timestamp
+  const { y, m, d: day } = appCalendarDay(d)
+  const utc = Date.UTC(y, m - 1, day)
+  const dow = new Date(utc).getUTCDay() // 0 Sun .. 6 Sat
+  const diff = dow === 0 ? -6 : 1 - dow
+  return new Date(utc + diff * 86_400_000).toISOString().slice(0, 10)
 }
 
 /** "12 Oct" in en-IN style. */
@@ -52,7 +69,12 @@ export function weekDateRange(weekOneStart: string, weekIndex: number): { start:
   return { start, end, label: formatDateRange(start, end) }
 }
 
-const dateFmt = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+const dateFmt = new Intl.DateTimeFormat('en-IN', {
+  timeZone: APP_TIME_ZONE,
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+})
 
 /** "20 Dec 2026" */
 export function formatFullDate(iso: string | Date): string {
@@ -61,6 +83,7 @@ export function formatFullDate(iso: string | Date): string {
 }
 
 const dateTimeFmt = new Intl.DateTimeFormat('en-IN', {
+  timeZone: APP_TIME_ZONE,
   day: 'numeric',
   month: 'short',
   year: 'numeric',
@@ -84,7 +107,7 @@ export function formatFixed(n: number, digits = 2): string {
   return new Intl.NumberFormat('en-IN', { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(rounded)
 }
 
-/** Local calendar day key YYYY-MM-DD, used for "one nudge a day". */
+/** App calendar day key YYYY-MM-DD (Asia/Kolkata), used for "one nudge a day". */
 export function dayKey(d: Date = new Date()): string {
   return toDateOnly(d)
 }
