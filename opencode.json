@@ -13,6 +13,7 @@
       "windows": {
         "type": "local",
         "command": ["uvx", "windows-mcp", "serve"],
+        "protocol": "2026-07-28",
         "environment": {
           "ANONYMIZED_TELEMETRY": "false"
         },

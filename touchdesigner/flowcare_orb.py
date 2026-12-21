@@ -137,21 +137,54 @@ def _resolve_root(root=None):
     )
 
 
+FETCH_CALLBACKS_CODE = r'''"""FlowCare Web Client callbacks.
+
+Clears the in-flight guard in poll_exec as soon as a response or error arrives so the
+next request is only pulsed after the previous one has finished, and caches the
+participant id from the response so the runtime never has to read the Web Client text
+while a request is in flight.
+"""
+import json
+
+
+def onConnect(dat, id):
+    return
+
+
+def onDisconnect(dat, id):
+    return
+
+
+def onResponse(dat, statusCode, headerDict, data, id):
+    if statusCode == 200 and data:
+        try:
+            payload = json.loads(data)
+            if isinstance(payload, dict):
+                participant = payload.get("participant")
+                if participant:
+                    dat.store("flowcare_participant", str(participant))
+        except Exception:
+            pass
+    dat.store("flowcare_inflight", False)
+
+
+def onError(dat, id, url, error):
+    dat.store("flowcare_inflight", False)
+'''
+
+
 RUNTIME_CODE = r'''"""FlowCare TouchDesigner runtime (Execute DAT).
 
 Pulses the Web Client DAT at a fixed interval and keeps the HUD Text TOP in step with
 null_dashboard. Data parsing, scaling and smoothing are native DAT/CHOP operators.
 """
-import json
-
 POLL_SECONDS = __POLL_SECONDS__
 _next_poll = -1.0
 _last_hud = None
-_last_participant = ""
 
 
 def onFrameStart(*args):
-    global _next_poll, _last_hud, _last_participant
+    global _next_poll, _last_hud
     try:
         now = absTime.steady
     except Exception:
@@ -161,11 +194,17 @@ def onFrameStart(*args):
     root = me.parent()
 
     if now >= _next_poll:
-        _next_poll = now + POLL_SECONDS
-        try:
-            root.op("fetch_live").par.request.pulse()
-        except Exception:
-            pass
+        fetch = root.op("fetch_live")
+        # Do not pulse while a request is still in flight: pulsing clears the Web Client
+        # DAT text, and a 0.4 s pulse can otherwise abort/blank slower responses before
+        # the JSON DAT ever receives them. The callbacks clear this flag on response/error.
+        if not fetch.fetch("flowcare_inflight", False):
+            fetch.store("flowcare_inflight", True)
+            _next_poll = now + POLL_SECONDS
+            try:
+                fetch.par.request.pulse()
+            except Exception:
+                fetch.store("flowcare_inflight", False)
 
     dash = root.op("null_dashboard")
     vals = {}
@@ -178,19 +217,12 @@ def onFrameStart(*args):
     except Exception:
         pass
 
-    participant = ""
-    try:
-        raw = root.op("fetch_live").text
-        if raw:
-            payload = json.loads(raw)
-            if isinstance(payload, dict):
-                participant = str(payload.get("participant", "") or "")
-    except Exception:
-        pass
-    if participant:
-        _last_participant = participant
-
     if vals:
+        participant = ""
+        try:
+            participant = str(root.op("fetch_live").fetch("flowcare_participant", "") or "")
+        except Exception:
+            pass
         week = int(round(vals.get("week", 0)))
         state = int(max(0, min(2, round(vals.get("state", 0)))))
         word = ("steady", "drifting", "sustained")[state]
@@ -198,7 +230,7 @@ def onFrameStart(*args):
         sleep = vals.get("sleep", 0.0)
         stress = vals.get("stress", 0.0)
         exam = int(round(vals.get("exam_week", 0)))
-        who = (_last_participant + " \u00b7 ") if _last_participant else ""
+        who = (participant + " \u00b7 ") if participant else ""
         lines = [
             "FlowCare \u00b7 TouchDesigner",
             "{}Week {} \u00b7 {} \u00b7 drift {:.2f}".format(who, week, word, drift),
@@ -241,9 +273,20 @@ def build(root=None):
     _set(fetch_live, "timeout", 2500)
     _set(fetch_live, "verifycert", True)
     _set(fetch_live, "includeheader", False)
+    try:
+        fetch_live.store("flowcare_inflight", False)
+        fetch_live.store("flowcare_participant", "")
+    except Exception:
+        pass
+    callbacks = comp.op("fetch_live_callbacks")
+    if callbacks is not None:
+        callbacks.text = FETCH_CALLBACKS_CODE
 
     mood_json = _create(comp, "jsonDAT", "mood_json", -350, 300)
-    _set(mood_json, "filter", "")
+    # "$" keeps the flat JSON object as a two-row table (header row + value row) so the
+    # Select DAT can pick the named metric columns week..synthetic. A blank filter
+    # yields no table in TouchDesigner 2025.
+    _set(mood_json, "filter", "$", required=True)
     _set(mood_json, "outputformat", "table")
     _set(mood_json, "holdlast", True)
     _wire(mood_json, [fetch_live])
@@ -426,11 +469,9 @@ def build(root=None):
     _set(poll_exec, "active", True)
     _set(poll_exec, "framestart", True)
 
-    try:
-        fetch_live.par.request.pulse()
-    except Exception as exc:
-        _warn("initial request pulse: {}".format(exc))
-
+    # poll_exec owns the polling loop: its first onFrameStart sends the first request.
+    # Do not pulse here as well; two pulses while the in-flight flag is still False can
+    # start overlapping Web Client requests and wedge the connection.
     flowcare_build_path = comp.path
     print("FlowCare TouchDesigner network built at {}".format(flowcare_build_path))
     if _PROBLEMS:

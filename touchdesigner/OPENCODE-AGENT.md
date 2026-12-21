@@ -209,6 +209,16 @@ read them live from this TouchDesigner build.
 2. When you find a fix, apply it **both** to the live project and to
    `touchdesigner/flowcare_orb.py`, then rebuild from the script so the committed builder is
    reproducible. Re-check warnings after each rebuild.
+
+   Known TouchDesigner 2025 details already handled by the builder; preserve them if you edit:
+   - JSON DAT `mood_json` needs `filter = "$"` to turn the flat JSON object into a two-row
+     (header + values) table. A blank filter yields an empty table and `Error: DAT is empty`.
+   - `poll_exec` alone owns the 0.4 s polling loop and keeps the `fetch_live` in-flight flag
+     through `fetch_live_callbacks`. Do not add an extra initial or manual pulse while
+     `poll_exec` is active — overlapping requests can wedge `fetch_live` and time out.
+   - For manual tests, disable `poll_exec` (`par.active = False`) or let the builder run; after
+     re-enabling it, wait a few seconds before checking the HUD, which `poll_exec` refreshes
+     from `null_dashboard` + the `flowcare_participant` callback storage.
 3. Verify the data path after giving the first fetch a moment (for example pulse
    `fetch_live.par.request` and wait with a shell `Start-Sleep`). Print:
    - `fetch_live.text` — must be the flat JSON object from `/api/mood/live` with
